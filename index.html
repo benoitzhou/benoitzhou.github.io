@@ -1,36 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="description"
-          content="Homepage of Benoit Zhou">
-    <meta name="author" content="Benoit Zhou">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-
-    <script src="assets/js/main.js"></script>
-
-    <title>Benoit Zhou</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benoît Zhou</title>
+<meta name="description" content="Benoît Zhou, quantitative researcher and pianist">
+<!-- The card that appears when someone shares the link. It needs full addresses. -->
+<meta property="og:title" content="Benoît Zhou">
+<meta property="og:description" content="Quantitative researcher and pianist">
+<meta property="og:url" content="https://benoitzhou.com/">
+<meta property="og:image" content="https://benoitzhou.com/icons/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/tab.png" sizes="192x192">
+<link rel="icon" href="icons/tab.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/phone.png">
+<link rel="preload" href="fonts/gilda-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="videos.js" defer></script>
+<script src="site.js" defer></script>
 </head>
-<body ontouchstart="">
+<body>
+<header><h1><a href="#">Benoît Zhou</a></h1></header>
+<nav><a href="#piano">Piano</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
 <main>
-    <header>
-        <a href="/" aria-label="Benoît Zhou's homepage"><h1>Beno&icirc;t Zhou</h1></a>
-    </header>
-    <p>I am a quantitative researcher working on options at <a href="https://www.citadelsecurities.com">Citadel Securities</a>.
-        I graduated from <a href="https://www.stanford.edu/">Stanford University</a> and <a href="https://www.centralesupelec.fr/en">Ecole Centrale Paris</a> with degrees in Applied Mathematics and studied Mathematics and Physics at <a href="https://www.louislegrand.fr/">Lycée Louis-le-Grand</a> in Paris.
-        I also spent some time at <a href="https://www.uber.com">Uber</a> in San Francisco on machine learning to build better pricing algorithms.</p>
-    <p>I enjoy teaching very much and was a teaching assistant at Stanford for
-        <a href="https://cs224n.stanford.edu">CS224N</a>: Natural Language Processing with Deep Learning,
-        <a href="https://cs221.stanford.edu">CS221</a>: Artificial Intelligence,
-        MS&amp;E135: Networks, MS&amp;E235: Network Analytics, and MS&amp;E201: Dynamic Systems.</p>
-    <p>I am deeply passionate about music. I hold a <i>Diplôme d'études musicales</i> from the Conservatoire de Paris, play several instruments, and enjoy sharing videos on my <a href="https://www.youtube.com/@benoitzhou">YouTube channel</a>. <a href="https://www.youtube.com/watch?v=8VAervuzeeA">Here</a> is one of my piano videos.</p>
-    <hr>
-    <p>Come say hi at <span id="email"></span></p>
-    <img src="assets/images/bacon.jpg" alt="Three Studies of Lucian Freud by Francis Bacon">
-</main></body>
+  <!-- site.js puts the pieces from videos.js here -->
+  <section id="piano" aria-label="Piano">
+    <a class="row lit" href="https://www.youtube.com/@BenoitZhou" target="_blank"><span>Listen</span> <span>YouTube</span></a>
+  </section>
+
+  <!-- On a narrow window the <br> do not count. The apostrophe before the é needs a little room in this typeface. -->
+  <section id="about" aria-label="About">
+    <p>
+      I am a quantitative researcher at Citadel&nbsp;Securities, focused on systematic options trading.<br>
+      Previously, I&nbsp;interned at Uber, working on machine learning for pricing.
+    </p>
+    <p>
+      I graduated in applied mathematics from Stanford and École&nbsp;Centrale&nbsp;Paris,<br>
+      after studying mathematics and physics at Lycée Louis-le-Grand.
+    </p>
+    <p>
+      I enjoy teaching, and at Stanford I&nbsp;was a teaching assistant for Artificial Intelligence (<a href="https://cs221.stanford.edu" target="_blank">CS&nbsp;221</a>),<br>
+      Natural Language Processing with Deep Learning (<a href="https://cs224n.stanford.edu" target="_blank">CS&nbsp;224N</a>),<br>
+      and courses on graph theory and dynamical systems.
+    </p>
+    <p>
+      I hold a Diplôme d<span style="letter-spacing:.03em">’</span>études musicales from the Conservatoire de Paris,<br>
+      play several instruments, and enjoy sharing piano recordings on <a href="https://www.youtube.com/@BenoitZhou" target="_blank">YouTube</a>.
+    </p>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <a class="row lit" id="mail"><span>Write</span> <span>benoitzhou.contact [at] gmail [dot] com</span></a>
+    <a class="row lit" href="https://www.youtube.com/@BenoitZhou?sub_confirmation=1" target="_blank"><span>Listen</span> <span>YouTube</span></a>
+  </section>
+</main>
+
+<dialog aria-labelledby="piece">
+  <div class="bar" tabindex="-1" autofocus>
+    <span id="piece"></span>
+    <span class="opus"></span>
+    <form method="dialog">
+      <a href="https://www.youtube.com/@BenoitZhou?sub_confirmation=1" target="_blank">Subscribe</a>
+      <button>Close</button>
+    </form>
+  </div>
+</dialog>
+</body>
 </html>

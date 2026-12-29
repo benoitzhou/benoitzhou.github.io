@@ -1,0 +1,130 @@
+/* Type on ivory and nothing else. Words behave like piano notes: struck at once, dying away slowly. */
+
+@font-face { font-family: "Gilda Display"; src: url(fonts/gilda-display.woff2); }
+/* the letters of other languages, as in Dvořák; loaded only when a title needs them */
+@font-face { font-family: "Gilda Display"; src: url(fonts/gilda-display-ext.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+
+:root {
+  --paper: #fbf9f5; --ink: #191816;
+  --night: #131211; --light: #efebe3;     /* the same two in the dark */
+  --head: 100px; --foot: 96px;            /* the room for the name and for the three words when one of them is open */
+  --less: .32;                            /* how much smaller the name is then */
+  --wide: 86vw; --rest: 190px;            /* how wide a video may be, and what it leaves free of the window's height */
+  --die: cubic-bezier(.2, .7, .3, 1);     /* a note dying away */
+}
+@media screen and (prefers-color-scheme: dark) { :root { --paper: var(--night); --ink: var(--light); } }
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }  /* otherwise an iPhone on its side enlarges the text by itself */
+body {
+  overflow: hidden; background: var(--paper); color: var(--ink);
+  font: 17px/1.4 "Gilda Display", "Hoefler Text", Garamond, Georgia, serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 1px solid; outline-offset: 6px; }
+section:focus-visible, .bar:focus-visible, .row:focus-visible { outline: 0; }
+
+
+/* ---------- The first page: the name, and three words as wide as the name ---------- */
+
+/* When one of the three is open, the name and the words move out of the way, from here to there.
+   Only --open is animated, so they do not start to drift when the height of the window changes. */
+@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
+body { --open: 0; transition: --open 1.2s cubic-bezier(.62, 0, .18, 1), background-color 1.2s; }
+body:has(:target) { --open: 1; }
+h1, nav { position: fixed; inset: 0 0 auto; z-index: 1; transform: translateY(calc(var(--here) + var(--open) * (var(--there) - var(--here)))); }
+h1 {
+  --here: calc(47svh - 68px); --there: calc(var(--head) / 2 - 38px); --gap: .28em;
+  font-size: min(31px, 9.7vw); font-weight: 400; line-height: 1; letter-spacing: var(--gap); text-align: center; text-transform: uppercase;
+}
+h1 a { display: inline-block; padding: 26px 0 26px var(--gap); transform: scale(calc(1 - var(--open) * var(--less))); transform-origin: 50% 26px; }
+body:not(:has(:target)) h1 a { pointer-events: none; }
+nav { --here: calc(47svh + 10px); --there: calc(100svh - var(--foot) / 2 - 26px); display: flex; justify-content: space-between; width: 308px; margin: auto; }
+nav a { padding: 12px 0; }
+
+/* They arrive: the name from above, the words from below. */
+h1 a, nav { animation: come 1.8s ease backwards, settle 2.4s cubic-bezier(.3, .3, .2, 1) backwards; }
+h1 a { --from: -24px; }
+nav { --from: 16px; animation-delay: .6s; }
+@keyframes come { from { opacity: 0; } }
+@keyframes settle { from { translate: 0 var(--from); } }
+
+/* What is open or in the middle stays dark, and the others step back; the same when you point at one. */
+nav a, .row { transition: opacity 1.1s var(--die); }
+nav:has([aria-current]) a:not([aria-current]), .row:not(.lit) { opacity: .6; }
+[aria-current], .lit { transition-duration: .06s; }
+@media (hover: hover) {
+  nav:has(a:hover) a, section:has(.row:hover) .row:not(:hover, :focus-visible) { opacity: .6; transition-duration: 1.1s; }
+  nav:hover a:hover, .row:hover { opacity: 1; transition-duration: .06s; }
+}
+
+
+/* ---------- Piano, About and Contact ---------- */
+
+section {
+  position: fixed; inset: var(--head) 0 var(--foot); overflow: hidden auto; scrollbar-width: none;
+  display: grid; align-content: center;
+}
+section:not(:target, :has(:target)) { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .35s, visibility .35s; }
+
+/* Piano and Contact: who on the left, what on the right, meeting on one axis. */
+#piano, #contact { grid-template-columns: auto minmax(0, auto); justify-content: center; column-gap: 30px; padding-inline: 8px; }
+.row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; font-size: 23px; line-height: 47px; white-space: nowrap; }
+.row > :first-child { text-align: right; }
+.row > :last-child { padding-right: 2px; overflow: hidden; text-overflow: ellipsis; }
+#contact:target .row { animation: come 1s .45s backwards; }
+
+/* The wheel: all titles lie on one spot, from where site.js moves them up and down. Towards both ends they fade. */
+#piano { max-height: 444px; margin-block: auto; overflow: clip; mask: linear-gradient(#0000, #000 25% 75%, #0000); touch-action: pinch-zoom; }
+#piano .row { grid-row: 1; position: relative; }
+#piano:is(:target, :has(:target)) .row { animation: strike 1.1s var(--die) calc(.65s + var(--far, 0) * .085s) backwards; }
+@keyframes strike { from { opacity: 0; } 1% { opacity: 1; } }
+
+/* About is set like a printed card, a line to a thought, in a size that fits the window (site.js). */
+#about { inset-inline: clamp(20px, 3.4vw, 60px); align-content: safe center; gap: 1.1em; font-size: 22px; line-height: 1.7; text-align: center; white-space: nowrap; }
+#about:target p { animation: come .4s ease-out .6s backwards; }
+#about p:nth-child(2) { animation-delay: .77s; }
+#about p:nth-child(3) { animation-delay: .94s; }
+#about p:nth-child(4) { animation-delay: 1.11s; }
+#about p, #about a { transition: color 1.1s var(--die), text-decoration-color 1.1s; }
+#about a, .row:focus-visible > :last-child { text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: .28em; }
+#about a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) {
+  #about:has(a:hover) { color: color-mix(in srgb, var(--ink) 60%, var(--paper)); }      /* point at a link, and everything else steps back */
+  #about a:hover { color: var(--ink); text-decoration-color: currentColor; transition-duration: .06s; }
+}
+
+
+/* ---------- A piece: the lights go down, and come up again when it is closed ---------- */
+
+body:has(dialog[open]) { background: var(--night); }
+dialog { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: var(--night); color: var(--light); animation: come 1.2s; }
+dialog[open] { display: grid; grid-template-columns: min(var(--wide), (100svh - var(--rest)) * 16 / 9); justify-content: center; }
+::backdrop { background: none; }          /* a browser's own is grey */
+iframe { align-self: end; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.bar { place-self: start center; width: min(100%, 86vw); display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; padding: min(18px, 3svh) 0; }
+.bar form { display: flex; gap: 28px; margin-left: auto; }
+.bar a, button { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.opus { opacity: .6; }
+
+
+/* ---------- Small windows, and people who prefer less movement ---------- */
+
+@media (max-width: 760px), (max-height: 560px) {
+  :root { --head: 76px; --foot: 72px; --less: .38; --wide: 100%; --rest: 110px; }
+  .row { line-height: 38px; }
+  #about { gap: .9em; line-height: 1.5; }
+  #piece { flex-basis: 100%; }            /* a line of its own */
+}
+@media (max-width: 760px) {
+  h1 { --gap: .235em; }
+  nav { width: min(294px, 92vw); font-size: 16px; }
+  #piano, #contact { grid-template-columns: 100%; }
+  .row, .row > * { display: block; }
+  .row { padding: 9px 0; font-size: 19px; line-height: 1.35; text-align: center; }
+  .row > :first-child { font-size: 16px; text-align: center; }
+  #about { font-size: 17px; white-space: normal; text-wrap: balance; }
+  #about br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
